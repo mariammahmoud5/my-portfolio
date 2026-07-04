@@ -1,4 +1,5 @@
-var typed = new Typed("#typed", {
+if (window.Typed && document.querySelector("#typed")) {
+  var typed = new Typed("#typed", {
     strings: ["Developer", "Designer", "Photographer", "Freelancer" ],
     typeSpeed: 100,
     backSpeed: 50,
@@ -6,6 +7,7 @@ var typed = new Typed("#typed", {
     startDelay: 500,
     loop: true
   });
+}
 
 
 
@@ -25,40 +27,54 @@ var typed = new Typed("#typed", {
       }, step);
     }
   
-    animateCounter("counter1", 0, 232, 3000);
-    animateCounter("counter2", 0, 521, 3000);
-    animateCounter("counter3", 0, 1463, 3000);
-    animateCounter("counter4", 0, 15, 3000);
+    if (document.getElementById("counter1")) animateCounter("counter1", 0, 232, 3000);
+    if (document.getElementById("counter2")) animateCounter("counter2", 0, 521, 3000);
+    if (document.getElementById("counter3")) animateCounter("counter3", 0, 1463, 3000);
+    if (document.getElementById("counter4")) animateCounter("counter4", 0, 15, 3000);
   });
 
 
 
 
-$(document).ready(function() {
+if (window.jQuery) {
+  $(document).ready(function() {
+    if (!$.fn.masonry || !document.querySelector('.grid')) return;
+
     var $grid = $('.grid').masonry({
         itemSelector: '.grid-item',
         columnWidth: '.grid-item',
         percentPosition: true
     });
-    $grid.imagesLoaded().progress(function() {
+
+    $('.grid img').each(function() {
+      if (this.complete) return;
+      this.addEventListener('load', function() {
         $grid.masonry('layout');
+      });
     });
-});
+
+    window.addEventListener('resize', function() {
+      $grid.masonry('layout');
+    });
+  });
+}
 
 
-var swiper = new Swiper('.swiper', {
-  loop: true,
-  slidesPerView: 1,
-  centeredSlides: true,
-  pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-  },
-  autoplay: {
-      delay: 3000,
-      disableOnInteraction: false,
-  }
-});
+if (window.Swiper && document.querySelector('.swiper')) {
+  var swiper = new Swiper('.swiper', {
+    loop: true,
+    slidesPerView: 1,
+    centeredSlides: true,
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+    autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+    }
+  });
+}
 
 
 
@@ -69,6 +85,7 @@ window.onscroll = function(){
 
 function scrollFunction() {
   var mybutton = document.getElementById("ttpbtn");
+  if (!mybutton) return;
   if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
     mybutton.style.display = "block";
   } else {
