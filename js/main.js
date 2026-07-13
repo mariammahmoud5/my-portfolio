@@ -1,6 +1,6 @@
 if (window.Typed && document.querySelector("#typed")) {
   var typed = new Typed("#typed", {
-    strings: ["Developer", "Designer", "Photographer", "Freelancer" ],
+    strings: ["Front-End Developer", "React Developer", "JavaScript Developer", "UI Builder"],
     typeSpeed: 100,
     backSpeed: 50,
     backDelay: 1000,
@@ -27,10 +27,10 @@ if (window.Typed && document.querySelector("#typed")) {
       }, step);
     }
   
-    if (document.getElementById("counter1")) animateCounter("counter1", 0, 232, 3000);
-    if (document.getElementById("counter2")) animateCounter("counter2", 0, 521, 3000);
-    if (document.getElementById("counter3")) animateCounter("counter3", 0, 1463, 3000);
-    if (document.getElementById("counter4")) animateCounter("counter4", 0, 15, 3000);
+    if (document.getElementById("counter1")) animateCounter("counter1", 0, 14, 1600);
+    if (document.getElementById("counter2")) animateCounter("counter2", 0, 4, 1400);
+    if (document.getElementById("counter3")) animateCounter("counter3", 0, 2, 1200);
+    if (document.getElementById("counter4")) animateCounter("counter4", 0, 2, 1200);
   });
 
 
